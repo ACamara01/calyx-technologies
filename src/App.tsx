@@ -28,7 +28,9 @@ const SERVICES = [
 export default function App() {
   const [open, setOpen] = useState(false);
 
-  const scrollTo = (id: string) => (e: React.MouseEvent) => {
+
+  // const scrollTo = (id: string) => (e: React.MouseEvent) => {
+    const scrollTo = (id: string) => (e: MouseEvent) => {
     e.preventDefault();
     setOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
