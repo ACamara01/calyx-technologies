@@ -1,4 +1,5 @@
 import { useState, type MouseEvent } from "react";
+import hero1 from "./assets/hero1.png";
 // import React, { useState } from "react";
 import "./App.css";
 
@@ -25,12 +26,38 @@ const SERVICES = [
   },
 ];
 
+const TESTIMONIALS = [
+  {
+    name: "John Mendy",
+    role: "Small Business Owner",
+    quote:
+      "Calyx built our website fast and it looked exactly how we imagined. Great communication throughout.",
+  },
+  {
+    name: "Fatou Camara",
+    role: "Job Seeker",
+    quote:
+      "My CV redesign made a real difference — I started getting callbacks within a week.",
+  },
+  {
+    name: "Binta Jammeh",
+    role: "Startup Founder",
+    quote:
+      "The AI logo design was fast and the final result felt genuinely custom to our brand.",
+  },
+  {
+    name: "Lamin Ceesay",
+    role: "Job Seeker",
+    quote:
+      "The application consulting helped me completely rethink my cover letters. Landed the role a month later.",
+  },
+];
+
 export default function App() {
   const [open, setOpen] = useState(false);
 
-
   // const scrollTo = (id: string) => (e: React.MouseEvent) => {
-    const scrollTo = (id: string) => (e: MouseEvent) => {
+  const scrollTo = (id: string) => (e: MouseEvent) => {
     e.preventDefault();
     setOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -38,7 +65,6 @@ export default function App() {
 
   return (
     <div className="site">
-     
       {/* NAV */}
       <nav className="nav">
         <div className="nav-inner">
@@ -51,20 +77,43 @@ export default function App() {
             Calyx Technologies
           </a>
           <div className="nav-links">
-            <a href="#services" onClick={scrollTo("services")}>Services</a>
-            <a href="#about" onClick={scrollTo("about")}>About</a>
-            <a href="#contact" onClick={scrollTo("contact")}>Contact</a>
+            <a href="#services" onClick={scrollTo("services")}>
+              Services
+            </a>
+            <a href="#about" onClick={scrollTo("about")}>
+              About
+            </a>
+            <a href="#contact" onClick={scrollTo("contact")}>
+              Contact
+            </a>
           </div>
-          <a href="https://wa.me/2202386441" target="_blank" rel="noreferrer"  className="nav-cta">Let's talk</a>
-          <button className="nav-toggle" onClick={() => setOpen(!open)} aria-label="Toggle menu">
+          <a
+            href="https://wa.me/2202386441"
+            target="_blank"
+            rel="noreferrer"
+            className="nav-cta"
+          >
+            Let's talk
+          </a>
+          <button
+            className="nav-toggle"
+            onClick={() => setOpen(!open)}
+            aria-label="Toggle menu"
+          >
             {open ? "✕" : "☰"}
           </button>
         </div>
         <div className={`nav-mobile${open ? " open" : ""}`}>
-        {/* <div className="nav-mobile"> */}
-          <a href="#services" onClick={scrollTo("services")}>Services</a>
-          <a href="#about" onClick={scrollTo("about")}>About</a>
-          <a href="#contact" onClick={scrollTo("contact")}>Contact</a>
+          {/* <div className="nav-mobile"> */}
+          <a href="#services" onClick={scrollTo("services")}>
+            Services
+          </a>
+          <a href="#about" onClick={scrollTo("about")}>
+            About
+          </a>
+          <a href="#contact" onClick={scrollTo("contact")}>
+            Contact
+          </a>
         </div>
       </nav>
 
@@ -73,16 +122,35 @@ export default function App() {
         <div className="wrap hero-grid">
           <div>
             <span className="badge">● Available for new projects</span>
-            <h1>IT services that help your business <span className="accent">look and move forward</span></h1>
+            <h1>
+              IT services that help your business{" "}
+              <span className="accent">look and move forward</span>
+            </h1>
             <p className="lede">
-              Websites, logos, CVs and job application support — built, delivered without the runaround.
+              Websites, logos, CVs and job application support — built,
+              delivered without the runaround.
             </p>
             <div className="cta-row">
-              <a href="#services" className="btn btn-primary" onClick={scrollTo("services")}>Explore services</a>
-              <a href="#contact" className="btn btn-secondary" onClick={scrollTo("contact")}>Get in touch</a>
+              <a
+                href="#services"
+                className="btn btn-primary"
+                onClick={scrollTo("services")}
+              >
+                Explore services
+              </a>
+              <a
+                href="#contact"
+                className="btn btn-secondary"
+                onClick={scrollTo("contact")}
+              >
+                Get in touch
+              </a>
             </div>
           </div>
           <div className="hero-visual">
+            <img src={hero1} alt="Calyx Technologies" />
+          </div>
+          {/* <div className="hero-visual">
             <svg viewBox="0 0 100 100">
               <rect x="12" y="18" width="76" height="54" rx="4" />
               <line x1="12" y1="30" x2="88" y2="30" />
@@ -93,12 +161,12 @@ export default function App() {
               <line x1="22" y1="58" x2="50" y2="58" />
               <path d="M12 82l16-14 12 10 20-18 28 22" />
             </svg>
-          </div>
+          </div> */}
         </div>
       </header>
 
       {/* SERVICES */}
-      <section id="services">
+      <section id="services" className="services">
         <div className="wrap">
           <div className="sec-head">
             <span className="eyebrow">What we offer</span>
@@ -110,7 +178,11 @@ export default function App() {
               <div className="service-card" key={s.title}>
                 <div className="icon-box">
                   <svg viewBox="0 0 24 24">
-                    <path d={s.icon} strokeLinecap="round" strokeLinejoin="round" />
+                    <path
+                      d={s.icon}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 </div>
                 <h3>{s.title}</h3>
@@ -121,57 +193,80 @@ export default function App() {
         </div>
       </section>
 
-      {/* ABOUT */}
-      <section id="about" className="about">
-        <div className="wrap about-inner">
-          <div className="stat-grid">
-            <div className="stat-card"><div className="num">2</div><div className="label">Happy Customers</div></div>
-            <div className="stat-card"><div className="num">4</div><div className="label">Core services</div></div>
-            <div className="stat-card"><div className="num">100%</div><div className="label">Direct communication</div></div>
-            <div className="stat-card"><div className="num">100%</div><div className="label">Support</div></div>
+    {/* TESTIMONIALS */}
+<section id="testimonials" className="testimonials">
+  <div className="testimonials-row">
+    <div className="testimonials-label">
+      <span>What clients<br />are saying</span>
+    </div>
+    <div className="marquee">
+      <div className="marquee-track">
+        {[...TESTIMONIALS, ...TESTIMONIALS].map((t, i) => (
+          <div className="testimonial-item" key={i}>
+            <p className="quote">"{t.quote}"</p>
+            <span className="author">{t.name} — {t.role}</span>
           </div>
-          <div className="about-content">
-  <span className="eyebrow">About</span>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
 
-  <h4>Technology solutions built around your business.</h4>
-
-  <p>
-    Calyx Technologies provides practical IT services and technology
-    consulting to help businesses build, improve, and maintain reliable
-    digital solutions.
-  </p>
-
-  <p>
-    We combine hands-on software development with a clear understanding of
-    business needs, delivering solutions that are modern, scalable, and
-    focused on real-world results.
-  </p>
-
-  {/* <p>
-    From websites and mobile applications to digital tools, IT consulting,
-    and technology solutions, our approach is simple: understand the
-    challenge, design the right solution, and deliver it professionally.
-  </p> */}
-
+ {/* ABOUT */}
+<section id="about" className="about">
+<div className="wrap">
  
-</div>
-        </div>
-      </section>
+    <span className="eyebrow">About</span>
+    <h4>Technology solutions built around your business.</h4>
+    <p>
+      Calyx Technologies provides practical IT services and technology
+      consulting to help businesses build, improve, and maintain
+      reliable digital solutions.
+      
+    </p>
+    <p>
+      We combine hands-on software development with a clear
+      understanding of business needs, delivering solutions that are
+      modern, scalable, and focused on real-world results.
+    </p>
+    <p>
+      From websites and mobile applications to digital tools, IT consulting,
+      and technology solutions, our approach is simple: understand the
+      challenge, design the right solution, and deliver it professionally.
+    </p>
+ 
+  </div>
+</section>
 
       {/* CONTACT */}
       <section id="contact">
         <div className="wrap">
           <div className="contact-card">
             <h2>Let's build something</h2>
-            <p>Tell me what you're trying to get done — Get your response ASAP.</p>
+            <p>
+              Tell me what you're trying to get done — Get your response ASAP.
+            </p>
             <div className="cta-row" style={{ justifyContent: "center" }}>
-              <a href="mailto:Calyxtechnologies@gmail.com" className="btn btn-secondary">
+              <a
+                href="mailto:Calyxtechnologies@gmail.com"
+                className="btn btn-secondary"
+              >
                 Calyxtechnologies@gmail.com
               </a>
-              <a href="https://www.linkedin.com/in/alhagie-camara-93083b278" target="_blank" rel="noreferrer" className="btn btn-secondary">
+              <a
+                href="https://www.linkedin.com/in/alhagie-camara-93083b278"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-secondary"
+              >
                 Connect on LinkedIn
               </a>
-              <a href="https://wa.me/2202386441" target="_blank" rel="noreferrer" className="btn btn-secondary">
+              <a
+                href="https://wa.me/2202386441"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-secondary"
+              >
                 Connect on WhatsApp
               </a>
             </div>
@@ -179,13 +274,13 @@ export default function App() {
         </div>
       </section>
 
-     {/* FOOTER */}
-<footer>
-  <div className="wrap">
-    <span>© {new Date().getFullYear()} Calyx Technologies</span>
-    <span>Built by: Alhagie Camara</span>
-  </div>
-</footer>
+      {/* FOOTER */}
+      <footer>
+        <div className="wrap">
+          <span>© {new Date().getFullYear()} Calyx Technologies</span>
+          <span>Built by: Alhagie Camara</span>
+        </div>
+      </footer>
     </div>
   );
 }
