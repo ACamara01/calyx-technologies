@@ -55,7 +55,7 @@ export default function App() {
             <a href="#about" onClick={scrollTo("about")}>About</a>
             <a href="#contact" onClick={scrollTo("contact")}>Contact</a>
           </div>
-          <a href="https://wa.me/220872386441" target="_blank" rel="noreferrer"  className="nav-cta">Let's talk</a>
+          <a href="https://wa.me/2202386441" target="_blank" rel="noreferrer"  className="nav-cta">Let's talk</a>
           <button className="nav-toggle" onClick={() => setOpen(!open)} aria-label="Toggle menu">
             {open ? "✕" : "☰"}
           </button>
@@ -171,7 +171,7 @@ export default function App() {
               <a href="https://www.linkedin.com/in/alhagie-camara-93083b278" target="_blank" rel="noreferrer" className="btn btn-secondary">
                 Connect on LinkedIn
               </a>
-              <a href="https://wa.me/220872386441" target="_blank" rel="noreferrer" className="btn btn-secondary">
+              <a href="https://wa.me/2202386441" target="_blank" rel="noreferrer" className="btn btn-secondary">
                 Connect on WhatsApp
               </a>
             </div>
