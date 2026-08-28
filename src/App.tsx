@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState, type MouseEvent } from "react";
+// import React, { useState } from "react";
 import "./App.css";
 
 const SERVICES = [
@@ -27,7 +28,7 @@ const SERVICES = [
 export default function App() {
   const [open, setOpen] = useState(false);
 
-  const scrollTo = (id) => (e) => {
+  const scrollTo = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     setOpen(false);
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
